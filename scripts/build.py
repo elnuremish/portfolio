@@ -167,6 +167,11 @@ COMPACT_PROFILE_SHAPE = """<svg width="0" height="0" aria-hidden="true" style="p
       H470 C452 174 435 165 423 151 Q417 145 411 151 C399 165 382 174 364 174
       H59 C26 174 0 148 0 115 V59 C0 26 26 0 59 0 Z"/>
   </clipPath>
+  <clipPath id="mobile-profile-shape" clipPathUnits="objectBoundingBox">
+    <rect width=".25" height="1" rx=".035" ry=".35"/>
+    <rect x=".25" width=".5" height="1" rx=".035" ry=".35"/>
+    <rect x=".75" width=".25" height="1" rx=".035" ry=".35"/>
+  </clipPath>
 </svg>"""
 def render_home():
  home=CONTENT['home'];parts=[head(home['title'],home['description'],'index'),COMPACT_PROFILE_SHAPE]
