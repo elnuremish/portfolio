@@ -502,6 +502,7 @@ a.text-link:hover {
 /* A fixed shell morphs without moving the project feed. No animation library. */
 .profile.is-enhanced {
   --profile-compact-width:min(220px,calc(100vw - 28px));
+  --profile-compact-height:32px;
   --profile-ease:cubic-bezier(.22,1,.36,1);
   position:fixed;
   top:0;
@@ -538,7 +539,7 @@ a.text-link:hover {
   align-items:center;
   justify-content:center;
   flex:1;
-  min-height:44px;
+  min-height:var(--profile-compact-height);
 }
 .profile-compact .contact-links a:focus-visible {
   outline-offset:-6px
@@ -558,7 +559,7 @@ a.text-link:hover {
 .profile.is-collapsed {
   top:30px;
   width:var(--profile-compact-width);
-  height:44px;
+  height:var(--profile-compact-height);
   border-radius:14px;
   clip-path:url(#compact-profile-shape);
 }
@@ -577,6 +578,7 @@ a.text-link:hover {
 @media (max-width:809.98px) {
   .profile.is-enhanced {
     --profile-compact-width:min(205px,calc(100vw - 28px));
+    --profile-compact-height:44px;
   }
   .profile-compact .contact-links {
     font-size:13px;
