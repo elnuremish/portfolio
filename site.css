@@ -189,10 +189,19 @@ a.text-link:hover {
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:20px;
-  padding:18px;
-  background:#fff;
-  min-height:92px
+  gap:12px;
+  padding:6px var(--gutter);
+  background:#fff
+}
+.project-header .contact-links {
+  flex-direction:row;
+  align-items:center;
+  gap:12px
+}
+.project-header a {
+  display:flex;
+  align-items:center;
+  min-height:44px
 }
 .project-gallery {
   width:100%
@@ -214,7 +223,7 @@ a.text-link:hover {
   grid-template-columns:max-content minmax(0,720px);
   align-items:start;
   gap:70px;
-  padding:36px var(--gutter);
+  padding:28px var(--gutter);
   background:#fff;
   font-size:18px;
   line-height:1.3
@@ -432,28 +441,12 @@ a.text-link:hover {
     aspect-ratio:1.26
   }
   .project-header {
-    min-height:72px;
-    padding:12px var(--gutter);
-    gap:12px
-  }
-  .project-header .contact-links {
-    flex-direction:column;
-    align-items:flex-end;
-    gap:3px;
-    text-align:right
-  }
-  .project-header a {
-    display:flex;
-    align-items:center;
-    min-height:44px
-  }
-  .project-header .contact-links a {
-    min-height:24px
+    padding-block:4px
   }
   .project-about {
     grid-template-columns:1fr;
-    gap:20px;
-    padding:28px var(--gutter)
+    gap:16px;
+    padding:22px var(--gutter)
   }
   .project-about h1,.project-about h2 {
     max-width:none

@@ -9,12 +9,12 @@ ENGLISH=json.loads((ROOT/'content/en.json').read_text())
 CONTENT=BASE_CONTENT
 LANG='ru'
 UI={
- 'ru': {'contacts':'Контакты','contact':'контакт','channel':'телеграм канал','email':'почта',
+ 'ru': {'contacts':'Контакты','contact':'телеграм','channel':'канал','email':'почта',
         'skip':'К содержимому','profile':'Профиль дизайнера','open':'Открыть проект',
         'new':'Новый проект','back':'Назад','home':'Вернуться на главную',
         'next':'Следующий проект','video':'видео','sound':'Звук видео',
         'unmute':'Включить звук','open_video':'Открыть видео ↗','languages':'Язык'},
- 'en': {'contacts':'Contacts','contact':'contact','channel':'telegram channel','email':'email',
+ 'en': {'contacts':'Contacts','contact':'telegram','channel':'channel','email':'email',
         'skip':'Skip to content','profile':'Designer profile','open':'View project',
         'new':'New project','back':'Back','home':'Back to home',
         'next':'Next project','video':'video','sound':'Video sound',

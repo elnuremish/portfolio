@@ -35,8 +35,9 @@ for slug in ('index', 'scherdakov', 'adat', 'nebesnaya', 'other'):
                     assert attrs['href'].endswith('-en.html') == (lang == 'en'), attrs
         if lang == 'en':
             assert not re.search('[А-Яа-яЁё]', ''.join(page.text)), slug
-            assert 'telegram channel' in ''.join(page.text), slug
-            assert 'Telegram channel' not in ''.join(page.text), slug
+        contacts = ('телеграм', 'канал', 'почта') if lang == 'ru' else ('telegram', 'channel', 'email')
+        for label in contacts:
+            assert label in page.text, (slug, lang, label)
         media = [(tag, {k: v for k, v in a.items() if k not in ('alt', 'aria-label', 'title')})
                  for tag, a in page.tags if tag in ('video', 'img', 'source')]
         if lang == 'ru':
