@@ -277,3 +277,11 @@ function setupVideos() {
   reducedMotion.addEventListener('change', () => players.forEach(player => player.update()));
 }
 setupVideos();
+
+// Keep bookmarks to the Russian index file on the same short URL as navigation.
+const pageLocation = window.location;
+if (pageLocation?.pathname.endsWith('/index.html') && /^https?:$/.test(pageLocation.protocol)) {
+  const cleanUrl = new URL(pageLocation.href);
+  cleanUrl.pathname = cleanUrl.pathname.replace(/index\.html$/, '');
+  window.history.replaceState(window.history.state, '', cleanUrl);
+}

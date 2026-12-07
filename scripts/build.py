@@ -21,7 +21,15 @@ UI={
         'unmute':'Unmute','open_video':'Open video ↗','languages':'Language'},
 }
 def t(key):return UI[LANG][key]
-def page_url(slug,lang=None):return slug+('-en' if (lang or LANG)=='en' else '')+'.html'
+def page_filename(slug, lang):
+    return slug + ('-en' if lang == 'en' else '') + '.html'
+
+
+def page_url(slug, lang=None):
+    filename = page_filename(slug, lang or LANG)
+    return './' if filename == 'index.html' else filename
+
+
 def language_switch(slug):
     target = 'en' if LANG == 'ru' else 'ru'
     name = 'English' if target == 'en' else 'Русский'
@@ -168,7 +176,7 @@ def render_home():
  for number,card in enumerate(home['cards']):
   slug=card['slug'];title=CONTENT[slug]['title'];parts.append(f'<figure class="project-card"><a class="project-cover" href="{page_url(slug)}" aria-label="{t('open')} {e(title)}">'+image(card['image'],title,eager=number==0)+(f'<span class="project-badge">{t("new")}</span>' if number==0 else '')+'</a><figcaption>'+prose(card['caption'])+'</figcaption></figure>')
  parts.append('</div></main></body></html>')
- (ROOT/page_url('index')).write_text('\n'.join(parts)+'\n')
+ (ROOT/page_filename('index', LANG)).write_text('\n'.join(parts)+'\n')
 def render_project(slug):
  project=CONTENT[slug];title=project['title'];first_about=next(i for i in project['items'] if i['type']=='about');description=' '.join(first_about['paragraphs'])
  parts=[head(title+' — '+CONTENT['home']['name'],description,slug),f'<header class="project-header"><a class="text-link" href="{page_url("index")}">{t("back")}</a>'+contacts()+'</header>','<main id="main" class="project-gallery">']
@@ -204,7 +212,7 @@ def render_project(slug):
  parts.append('</main>')
  next_slug=ORDER[(ORDER.index(slug)+1)%len(ORDER)]
  parts.append('<footer class="project-footer"><a href="'+page_url('index')+'"><svg class="footer-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"/></svg><span class="home-label-full">'+prose(t('home'))+'</span><span class="home-label-short">'+prose(t('home_short'))+'</span></a><a class="next-project" href="'+page_url(next_slug)+'"><span>'+prose(t('next'))+'</span><svg class="footer-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/></svg></a></footer></body></html>')
- (ROOT/page_url(slug)).write_text('\n'.join(parts)+'\n')
+ (ROOT/page_filename(slug, LANG)).write_text('\n'.join(parts)+'\n')
 if __name__=='__main__':
  for LANG in ('ru','en'):
   CONTENT=BASE_CONTENT if LANG=='ru' else translated_content()

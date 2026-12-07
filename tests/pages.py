@@ -27,12 +27,20 @@ for slug in ('index', 'scherdakov', 'adat', 'nebesnaya', 'other'):
         switches = [a for tag, a in page.tags if tag == 'nav' and a.get('class') == 'language-switch']
         assert len(switches) == 1
         target = f'{slug}{"-en" if lang == "ru" else ""}.html'
+        if target == 'index.html':
+            target = './'
         assert any(a.get('href') == target and a.get('hreflang') for tag, a in page.tags if tag == 'a')
         for tag, attrs in page.tags:
-            if tag == 'a' and attrs.get('href', '').endswith('.html'):
-                assert (ROOT / attrs['href']).is_file(), attrs
+            href = attrs.get('href', '')
+            assert href != 'index.html', attrs
+            if tag == 'a' and (href == './' or href.endswith('.html')):
+                filename = 'index.html' if href == './' else href
+                assert (ROOT / filename).is_file(), attrs
                 if not attrs.get('hreflang'):
-                    assert attrs['href'].endswith('-en.html') == (lang == 'en'), attrs
+                    assert filename.endswith('-en.html') == (lang == 'en'), attrs
+        if slug != 'index':
+            home_url = 'index-en.html' if lang == 'en' else './'
+            assert sum(tag == 'a' and a.get('href') == home_url for tag, a in page.tags) == 2
         if lang == 'en':
             assert not re.search('[А-Яа-яЁё]', ''.join(page.text)), slug
         contacts = ('написать', 'телеграм-канал', 'почта') if lang == 'ru' else ('message', 'telegram channel', 'email')
