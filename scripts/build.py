@@ -11,12 +11,12 @@ LANG='ru'
 UI={
  'ru': {'contacts':'Контакты','contact':'написать','channel':'телеграм-канал','email':'почта',
         'skip':'К содержимому','profile':'Профиль дизайнера','open':'Открыть проект',
-        'new':'Новый проект','back':'Назад','home':'Вернуться на главную',
+        'new':'Новый проект','back':'Назад','home':'Вернуться на главную','home_short':'вернуться',
         'next':'Следующий проект','video':'видео','sound':'Звук видео',
         'unmute':'Включить звук','open_video':'Открыть видео ↗','languages':'Язык'},
  'en': {'contacts':'Contacts','contact':'message','channel':'telegram channel','email':'email',
         'skip':'Skip to content','profile':'Designer profile','open':'View project',
-        'new':'New project','back':'Back','home':'Back to home',
+        'new':'New project','back':'Back','home':'Back to home','home_short':'Back',
         'next':'Next project','video':'video','sound':'Video sound',
         'unmute':'Unmute','open_video':'Open video ↗','languages':'Language'},
 }
@@ -156,25 +156,8 @@ def head(title,description,slug):
 <body>
 <a class="skip-link" href="#main">{prose(t('skip'))}</a>
 {language_switch(slug)}'''
-# Scalable outline for the folded contacts, drawn in a 1247 × 174 viewport.
-COMPACT_PROFILE_SHAPE = """<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-  <clipPath id="compact-profile-shape" clipPathUnits="objectBoundingBox">
-    <path transform="scale(.000801925 .005747126)" d="
-      M59 0 H364 C382 0 399 9 411 23 Q417 29 423 23 C435 9 452 0 470 0
-      H775 C793 0 810 9 822 23 Q828 29 834 23 C846 9 863 0 881 0
-      H1188 C1221 0 1247 26 1247 59 V115 C1247 148 1221 174 1188 174
-      H881 C863 174 846 165 834 151 Q828 145 822 151 C810 165 793 174 775 174
-      H470 C452 174 435 165 423 151 Q417 145 411 151 C399 165 382 174 364 174
-      H59 C26 174 0 148 0 115 V59 C0 26 26 0 59 0 Z"/>
-  </clipPath>
-  <clipPath id="mobile-profile-shape" clipPathUnits="objectBoundingBox">
-    <rect width=".25" height="1" rx=".035" ry=".35"/>
-    <rect x=".25" width=".5" height="1" rx=".035" ry=".35"/>
-    <rect x=".75" width=".25" height="1" rx=".035" ry=".35"/>
-  </clipPath>
-</svg>"""
 def render_home():
- home=CONTENT['home'];parts=[head(home['title'],home['description'],'index'),COMPACT_PROFILE_SHAPE]
+ home=CONTENT['home'];parts=[head(home['title'],home['description'],'index')]
  parts.append(f'<div class="profile-slot"><aside class="profile" aria-label="{t("profile")}"><div class="profile-expanded">')
  parts.append(image(home['portrait'],home['name'],True,True,'class="portrait"'))
  parts.append('<div class="profile-info"><h1>'+prose(home['name'])+'</h1><p class="profile-bio">'+'<br>'.join(prose(s) for s in home['bio'])+'</p></div>'+contacts()+'</div>')
@@ -218,7 +201,7 @@ def render_project(slug):
 </div>''')
  parts.append('</main>')
  next_slug=ORDER[(ORDER.index(slug)+1)%len(ORDER)]
- parts.append('<footer class="project-footer"><a href="'+page_url('index')+'"><svg class="footer-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"/></svg><span>'+prose(t('home'))+'</span></a><a class="next-project" href="'+page_url(next_slug)+'"><span>'+prose(t('next'))+'</span><svg class="footer-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/></svg></a></footer></body></html>')
+ parts.append('<footer class="project-footer"><a href="'+page_url('index')+'"><svg class="footer-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"/></svg><span class="home-label-full">'+prose(t('home'))+'</span><span class="home-label-short">'+prose(t('home_short'))+'</span></a><a class="next-project" href="'+page_url(next_slug)+'"><span>'+prose(t('next'))+'</span><svg class="footer-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/></svg></a></footer></body></html>')
  (ROOT/page_url(slug)).write_text('\n'.join(parts)+'\n')
 if __name__=='__main__':
  for LANG in ('ru','en'):

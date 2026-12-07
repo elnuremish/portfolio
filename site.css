@@ -108,14 +108,15 @@ a.text-link:hover {
   line-height:16px;
   background:#ffffffc7
 }
-.project-card figcaption,.project-about {
+.project-about {
   background:#f4f4f4;
   color:#282828;
   font-weight:400;
   text-align:center
 }
 .project-card figcaption {
-  padding:12px var(--gutter);
+  margin-top:12px;
+  font-size:14px;
   line-height:18px
 }
 .profile {
@@ -176,13 +177,6 @@ a.text-link:hover {
   gap:12px;
   padding:6px var(--gutter);
   background:#fff
-}
-@supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))) {
-  .project-header,.profile:not(.is-enhanced) .profile-expanded,.profile.is-enhanced {
-    background:rgb(255 255 255 / 66%);
-    -webkit-backdrop-filter:blur(16px);
-    backdrop-filter:blur(16px)
-  }
 }
 .project-header .contact-links {
   flex-direction:row;
@@ -464,7 +458,7 @@ a.text-link:hover {
     font-size:15px
   }
   .project-card figcaption {
-    font-size:12px
+    font-size:13px
   }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -497,7 +491,7 @@ a.text-link:hover {
 
 /* A fixed shell morphs without moving the project feed. No animation library. */
 .profile.is-enhanced {
-  --profile-compact-width:min(220px,calc(100vw - 28px));
+  --profile-compact-width:min(315px,calc(100vw - 28px));
   --profile-compact-height:32px;
   --profile-ease:cubic-bezier(.22,1,.36,1);
   position:fixed;
@@ -523,7 +517,9 @@ a.text-link:hover {
   visibility:hidden;
 }
 .profile-compact .contact-links {
-  flex-direction:row;
+  display:grid;
+  grid-template-columns:1fr 2fr 1fr;
+  white-space:nowrap;
   align-items:center;
   gap:0;
   font-size:14px;
@@ -534,7 +530,8 @@ a.text-link:hover {
   display:flex;
   align-items:center;
   justify-content:center;
-  flex:1;
+  border-radius:11px;
+  background:#fff;
   min-height:var(--profile-compact-height);
 }
 .profile-compact .contact-links a:focus-visible {
@@ -556,8 +553,7 @@ a.text-link:hover {
   top:30px;
   width:var(--profile-compact-width);
   height:var(--profile-compact-height);
-  border-radius:14px;
-  clip-path:url(#compact-profile-shape);
+
 }
 .profile.is-collapsed .profile-expanded {
   opacity:0;
@@ -574,12 +570,8 @@ a.text-link:hover {
 @media (max-width:809.98px) {
   .profile.is-enhanced {
     --profile-compact-width:min(300px,calc(100vw - 28px));
-    --profile-compact-height:30px;
   }
   .profile-compact .contact-links {
-    display:grid;
-    grid-template-columns:1fr 2fr 1fr;
-    white-space:nowrap;
     font-size:12px;
   }
   .profile-slot.is-enhanced {
@@ -590,8 +582,7 @@ a.text-link:hover {
   }
   .profile.is-collapsed {
     top:18px;
-    border-radius:0;
-    clip-path:url(#mobile-profile-shape);
+
   }
 }
 
@@ -650,4 +641,29 @@ a.text-link:hover {
   .language-switch,.project-header .contact-links,.profile-expanded .contact-links {
     font-size:12px
   }
+}
+
+@supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))) {
+  .language-switch,.profile-compact .contact-links a,.project-header,.profile:not(.is-enhanced) .profile-expanded,.profile.is-enhanced {
+    background:rgb(255 255 255 / 66%);
+    -webkit-backdrop-filter:blur(16px);
+    backdrop-filter:blur(16px)
+  }
+}
+
+.profile.is-enhanced.is-collapsed {
+  background:transparent;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none
+}
+
+html:has(.profile-slot) {
+  overscroll-behavior-y:none
+}
+.home-label-short {
+  display:none
+}
+@media (max-width:809.98px) {
+  .home-label-full { display:none }
+  .home-label-short { display:inline }
 }
