@@ -11,7 +11,7 @@ LANG='ru'
 UI={
  'ru': {'contacts':'Контакты','contact':'написать','channel':'телеграм-канал','email':'почта',
         'skip':'К содержимому','profile':'Профиль дизайнера','open':'Открыть проект',
-        'new':'Новый проект','back':'Назад','home':'Вернуться на главную','home_short':'вернуться',
+        'new':'Новый проект','back':'Назад','home':'Вернуться на главную','home_short':'Вернуться',
         'next':'Следующий проект','video':'видео','sound':'Звук видео',
         'unmute':'Включить звук','open_video':'Открыть видео ↗','languages':'Язык'},
  'en': {'contacts':'Contacts','contact':'message','channel':'telegram channel','email':'email',
@@ -23,11 +23,13 @@ UI={
 def t(key):return UI[LANG][key]
 def page_url(slug,lang=None):return slug+('-en' if (lang or LANG)=='en' else '')+'.html'
 def language_switch(slug):
- links=[]
- for lang in ('ru','en'):
-  label=lang.upper()
-  links.append(f'<span aria-current="true">{label}</span>' if lang==LANG else f'<a href="{page_url(slug,lang)}" lang="{lang}" hreflang="{lang}">{label}</a>')
- return '<nav class="language-switch" aria-label="'+t('languages')+'">'+'<span aria-hidden="true" class="language-divider">/</span>'.join(links)+'</nav>'
+    target = 'en' if LANG == 'ru' else 'ru'
+    name = 'English' if target == 'en' else 'Русский'
+    return (
+        f'<nav class="language-switch" aria-label="{t("languages")}">'
+        f'<a href="{page_url(slug, target)}" lang="{target}" hreflang="{target}" '
+        f'aria-label="{name}">{target.upper()}</a></nav>'
+    )
 
 def translated_content():
  content=copy.deepcopy(BASE_CONTENT)
