@@ -51,7 +51,6 @@ function setupProfile() {
     profile.style.setProperty('--profile-viewport-width', `${document.documentElement.clientWidth}px`);
     profile.style.setProperty('--profile-expanded-width', `${expanded.offsetWidth}px`);
     profile.style.setProperty('--profile-expanded-height', `${expanded.offsetHeight}px`);
-    profile.style.setProperty('--profile-compact-width', `${compact.offsetWidth}px`);
     slot.style.setProperty('--profile-expanded-height', `${expanded.offsetHeight}px`);
     maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     previousY = Math.min(maxScroll, Math.max(0, window.scrollY));
