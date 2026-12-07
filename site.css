@@ -529,8 +529,8 @@ a.text-link:hover {
   flex-direction:row;
   align-items:center;
   gap:0;
-  font-size:14px;
-  line-height:20px;
+  font-size:clamp(18px,5.8vw,20px);
+  line-height:24px;
   white-space:nowrap;
 }
 .profile-compact .contact-links a {
@@ -583,9 +583,6 @@ a.text-link:hover {
   }
   .profile.is-collapsed {
     top:18px;
-  }
-  .profile-compact .contact-links {
-    font-size:13px;
   }
 }
 
