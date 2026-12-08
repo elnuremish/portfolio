@@ -522,6 +522,9 @@ a.text-link:hover {
   white-space:nowrap;
   align-items:center;
   gap:0;
+  background:#fff;
+  border-radius:16px;
+  clip-path:url(#compact-profile-shape);
   font-size:14px;
   line-height:1.05;
   text-align:center
@@ -530,8 +533,6 @@ a.text-link:hover {
   display:flex;
   align-items:center;
   justify-content:center;
-  border-radius:11px;
-  background:#fff;
   min-height:var(--profile-compact-height);
 }
 .profile-compact .contact-links a:focus-visible {
@@ -637,7 +638,7 @@ a.text-link:hover {
 }
 
 @supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))) {
-  .language-switch,.profile-compact .contact-links a,.project-header,.profile:not(.is-enhanced) .profile-expanded,.profile.is-enhanced {
+  .language-switch,.profile-compact .contact-links,.project-header,.profile:not(.is-enhanced) .profile-expanded,.profile.is-enhanced {
     background:rgb(255 255 255 / 66%);
     -webkit-backdrop-filter:blur(16px);
     backdrop-filter:blur(16px)

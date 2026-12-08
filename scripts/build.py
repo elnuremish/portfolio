@@ -168,6 +168,16 @@ def head(title,description,slug):
 {language_switch(slug)}'''
 def render_home():
  home=CONTENT['home'];parts=[head(home['title'],home['description'],'index')]
+ # Draw at 300 × 32, with the notches at the grid's 1/4 and 3/4 marks.
+ parts.append('''<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <clipPath id="compact-profile-shape" clipPathUnits="objectBoundingBox">
+    <path transform="scale(.003333333333333 .03125)"
+      d="M16 0 H61 C68 0 70 5 75 5 S82 0 89 0
+         H211 C218 0 220 5 225 5 S232 0 239 0 H284 A16 16 0 0 1 284 32
+         H239 C232 32 230 27 225 27 S218 32 211 32
+         H89 C82 32 80 27 75 27 S68 32 61 32 H16 A16 16 0 0 1 16 0 Z"/>
+  </clipPath>
+</svg>''')
  parts.append(f'<div class="profile-slot"><aside class="profile" aria-label="{t("profile")}"><div class="profile-expanded">')
  parts.append(image(home['portrait'],home['name'],True,True,'class="portrait"'))
  parts.append('<div class="profile-info"><h1>'+prose(home['name'])+'</h1><p class="profile-bio">'+'<br>'.join(prose(s) for s in home['bio'])+'</p></div>'+contacts()+'</div>')
