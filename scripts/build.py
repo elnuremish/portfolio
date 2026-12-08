@@ -2,12 +2,15 @@
 """Build all static pages from content/ using only Python's standard library."""
 from pathlib import Path
 from html import escape
+from argparse import ArgumentParser
 import copy,hashlib,json,re
 ROOT=Path(__file__).resolve().parents[1]
 BASE_CONTENT=json.loads((ROOT/'content/portfolio.json').read_text())
 ENGLISH=json.loads((ROOT/'content/en.json').read_text())
 CONTENT=BASE_CONTENT
 LANG='ru'
+CLEAN_URLS = False
+PUBLIC_SITE = 'https://emish.ru/'
 UI={
  'ru': {'contacts':'Контакты','contact':'написать','channel':'телеграм-канал','email':'почта',
         'skip':'К содержимому','profile':'Профиль дизайнера','open':'Открыть проект',
@@ -27,7 +30,9 @@ def page_filename(slug, lang):
 
 def page_url(slug, lang=None):
     filename = page_filename(slug, lang or LANG)
-    return './' if filename == 'index.html' else filename
+    if filename == 'index.html':
+        return './'
+    return filename.removesuffix('.html') if CLEAN_URLS else filename
 
 
 def language_switch(slug):
@@ -143,6 +148,10 @@ def image(key, alt='', eager=False, profile=False, extra='', case=False):
 def contacts():
  return f'<nav class="contact-links" aria-label="{t("contacts")}"><a class="text-link" href="https://t.me/elnuremish" target="_blank" rel="noopener noreferrer">{t("contact")}</a><a class="text-link" href="https://t.me/em16sh" target="_blank" rel="noopener noreferrer">{t("channel")}</a><a class="text-link" href="mailto:elnuremish@gmail.com">{t("email")}</a></nav>'
 def head(title,description,slug):
+ canonical = ''
+ if CLEAN_URLS:
+  path = '' if slug == 'index' and LANG == 'ru' else page_url(slug)
+  canonical = f'  <link rel="canonical" href="{PUBLIC_SITE}{path}">\n'
  return f'''<!doctype html>
 <html lang="{LANG}">
 <head>
@@ -153,7 +162,7 @@ def head(title,description,slug):
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(description)}">
   <meta property="og:type" content="website">
-  <link rel="alternate" hreflang="ru" href="{page_url(slug,"ru")}">
+{canonical}  <link rel="alternate" hreflang="ru" href="{page_url(slug,"ru")}">
   <link rel="alternate" hreflang="en" href="{page_url(slug,"en")}">
   <link rel="icon" href="favicon.ico?v=18" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/emish-circle.png" sizes="128x128" type="image/png">
@@ -224,6 +233,9 @@ def render_project(slug):
  parts.append('<footer class="project-footer"><a href="'+page_url('index')+'"><svg class="footer-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 4-5 5 5 5M4 9h10a6 6 0 0 1 0 12"/></svg><span class="home-label-full">'+prose(t('home'))+'</span><span class="home-label-short">'+prose(t('home_short'))+'</span></a><a class="next-project" href="'+page_url(next_slug)+'"><span>'+prose(t('next'))+'</span><svg class="footer-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5-5 5m5-5H10a6 6 0 0 0 0 12"/></svg></a></footer></body></html>')
  (ROOT/page_filename(slug, LANG)).write_text('\n'.join(parts)+'\n')
 if __name__=='__main__':
+ parser = ArgumentParser(description=__doc__)
+ parser.add_argument('--clean-urls', action='store_true', help='Use extensionless URLs supported by GitHub Pages.')
+ CLEAN_URLS = parser.parse_args().clean_urls
  for LANG in ('ru','en'):
   CONTENT=BASE_CONTENT if LANG=='ru' else translated_content()
   render_home()

@@ -32,7 +32,7 @@ jobs:
 
       - name: Build static site
         run: |
-          python3 scripts/build.py
+          python3 scripts/build.py --clean-urls
           mkdir -p _site
           cp ./*.html site.css site.js favicon.ico favicon.svg apple-touch-icon.png _site/
           cp -R assets _site/assets
