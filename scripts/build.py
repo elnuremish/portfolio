@@ -188,7 +188,7 @@ def render_home():
  parts.append(image(home['portrait'],home['name'],True,True,'class="portrait"'))
  parts.append('<div class="profile-info"><h1>'+prose(home['name'])+'</h1><p class="profile-bio">'+'<br>'.join(prose(s) for s in home['bio'])+'</p></div></div>'+contacts(profile=True)+'</div>')
  parts.append('<div class="profile-compact" hidden inert aria-hidden="true">'+contacts(profile=True)+'</div></aside></div>')
- parts.append('<main id="main" class="portfolio"><div class="project-feed">')
+ parts.append('<main id="main" class="portfolio"><div class="project-feed" data-nosnippet>')
  for number,card in enumerate(home['cards']):
   slug=card['slug'];title=CONTENT[slug]['title'];parts.append(f'<figure class="project-card"><a class="project-cover" href="{page_url(slug)}" aria-label="{t('open')} {e(title)}">'+image(card['image'],title,eager=number==0)+(f'<span class="project-badge">{t("new")}</span>' if number==0 else '')+'</a><figcaption>'+prose(card['caption'])+'</figcaption></figure>')
  parts.append('</div></main></body></html>')
