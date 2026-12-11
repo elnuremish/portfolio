@@ -116,7 +116,7 @@ def image(key, alt='', eager=False, profile=False, extra='', case=False):
     data = IMAGES[key]
     files = data.get('case_files', data['files']) if case else data['files']
     fallback = files[-1 if profile else min(1, len(files) - 1)]
-    sizes = ('(max-width:809px) 124px, 246px' if profile else
+    sizes = ('min(269px, 94vw)' if profile else
              '100vw' if case else '(max-width:809px) calc(100vw - 36px), 100vw')
     attributes = {
         'src': fallback['src'],
@@ -145,8 +145,15 @@ def image(key, alt='', eager=False, profile=False, extra='', case=False):
         sources.append(f'<source type="image/avif" srcset="{e(srcset)}" sizes="{e(sizes)}">')
     return '<picture>' + ''.join(sources) + img + '</picture>' if sources else img
 
-def contacts():
- return f'<nav class="contact-links" aria-label="{t("contacts")}"><a class="text-link" href="https://t.me/elnuremish" target="_blank" rel="noopener noreferrer">{t("contact")}</a><a class="text-link" href="https://t.me/em16sh" target="_blank" rel="noopener noreferrer">{t("channel")}</a><a class="text-link" href="mailto:elnuremish@gmail.com">{t("email")}</a></nav>'
+def contacts(profile=False):
+ links = {
+  'contact': '<a class="text-link" href="https://t.me/elnuremish" target="_blank" rel="noopener noreferrer">',
+  'channel': '<a class="text-link" href="https://t.me/em16sh" target="_blank" rel="noopener noreferrer">',
+  'email': '<a class="text-link" href="mailto:elnuremish@gmail.com">',
+ }
+ order = ('contact', 'email', 'channel') if profile else ('contact', 'channel', 'email')
+ items = ''.join(links[key] + t(key) + '</a>' for key in order)
+ return f'<nav class="contact-links" aria-label="{t("contacts")}">{items}</nav>'
 def head(title,description,slug):
  canonical = ''
  if CLEAN_URLS:
@@ -177,20 +184,10 @@ def head(title,description,slug):
 {language_switch(slug)}'''
 def render_home():
  home=CONTENT['home'];parts=[head(home['title'],home['description'],'index')]
- # Draw at 300 × 32, with the notches at the grid's 1/4 and 3/4 marks.
- parts.append('''<svg width="0" height="0" aria-hidden="true" style="position:absolute">
-  <clipPath id="compact-profile-shape" clipPathUnits="objectBoundingBox">
-    <path transform="scale(.003333333333333 .03125)"
-      d="M16 0 H61 C68 0 70 5 75 5 S82 0 89 0
-         H211 C218 0 220 5 225 5 S232 0 239 0 H284 A16 16 0 0 1 284 32
-         H239 C232 32 230 27 225 27 S218 32 211 32
-         H89 C82 32 80 27 75 27 S68 32 61 32 H16 A16 16 0 0 1 16 0 Z"/>
-  </clipPath>
-</svg>''')
- parts.append(f'<div class="profile-slot"><aside class="profile" aria-label="{t("profile")}"><div class="profile-expanded">')
+ parts.append(f'<div class="profile-slot"><aside class="profile" aria-label="{t("profile")}"><div class="profile-expanded"><div class="profile-card">')
  parts.append(image(home['portrait'],home['name'],True,True,'class="portrait"'))
- parts.append('<div class="profile-info"><h1>'+prose(home['name'])+'</h1><p class="profile-bio">'+'<br>'.join(prose(s) for s in home['bio'])+'</p></div>'+contacts()+'</div>')
- parts.append('<div class="profile-compact" hidden inert aria-hidden="true">'+contacts()+'</div></aside></div>')
+ parts.append('<div class="profile-info"><h1>'+prose(home['name'])+'</h1><p class="profile-bio">'+'<br>'.join(prose(s) for s in home['bio'])+'</p></div></div>'+contacts(profile=True)+'</div>')
+ parts.append('<div class="profile-compact" hidden inert aria-hidden="true">'+contacts(profile=True)+'</div></aside></div>')
  parts.append('<main id="main" class="portfolio"><div class="project-feed">')
  for number,card in enumerate(home['cards']):
   slug=card['slug'];title=CONTENT[slug]['title'];parts.append(f'<figure class="project-card"><a class="project-cover" href="{page_url(slug)}" aria-label="{t('open')} {e(title)}">'+image(card['image'],title,eager=number==0)+(f'<span class="project-badge">{t("new")}</span>' if number==0 else '')+'</a><figcaption>'+prose(card['caption'])+'</figcaption></figure>')
