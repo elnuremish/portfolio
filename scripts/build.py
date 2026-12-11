@@ -155,6 +155,7 @@ def contacts(profile=False):
  items = ''.join(links[key] + t(key) + '</a>' for key in order)
  return f'<nav class="contact-links" aria-label="{t("contacts")}">{items}</nav>'
 def head(title,description,slug):
+ share_description = e(BASE_CONTENT['home']['description'])
  canonical = ''
  if CLEAN_URLS:
   path = '' if slug == 'index' and LANG == 'ru' else page_url(slug)
@@ -167,7 +168,9 @@ def head(title,description,slug):
   <meta name="description" content="{e(description)}">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="{e(title)}">
-  <meta property="og:description" content="{e(description)}">
+  <meta property="og:description" content="{share_description}">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:description" content="{share_description}">
   <meta property="og:type" content="website">
 {canonical}  <link rel="alternate" hreflang="ru" href="{page_url(slug,"ru")}">
   <link rel="alternate" hreflang="en" href="{page_url(slug,"en")}">
