@@ -90,6 +90,8 @@ a.text-link:hover {
   display:block;
   position:relative;
   aspect-ratio:1.78095;
+  border-radius:clamp(16px,1.5vw,30px);
+  isolation:isolate;
   overflow:hidden;
   background:#f3f3f3
 }
@@ -99,7 +101,20 @@ a.text-link:hover {
   object-fit:cover;
   transition:filter .28s ease,transform .28s ease
 }
+.project-cover::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:19%;
+  pointer-events:none;
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);
+  -webkit-mask-image:linear-gradient(transparent,black 85%);
+  mask-image:linear-gradient(transparent,black 85%);
+}
 .project-badge {
+  z-index:1;
+  border-radius:999px;
   position:absolute;
   top:10px;
   left:10px;
@@ -115,7 +130,10 @@ a.text-link:hover {
   text-align:center
 }
 .project-card figcaption {
-  margin-top:12px;
+  text-align:center;
+  text-wrap:balance;
+  margin:10px auto 0;
+  padding-inline:12px;
   font-size:14px;
   line-height:18px
 }
@@ -317,14 +335,6 @@ a.text-link:hover {
     filter:grayscale(0)
   }
 }
-@media (min-width:810px) and (hover:hover) and (pointer:fine) {
-  .project-cover img {
-    filter:grayscale(1)
-  }
-  .project-cover:hover img,.project-cover:focus-visible img {
-    filter:grayscale(0)
-  }
-}
 @media (hover:hover) and (pointer:fine) {
   .project-cover:hover img {
     transform:scale(1.015)
@@ -359,7 +369,8 @@ a.text-link:hover {
     padding-top:0
   }
   .project-cover {
-    aspect-ratio:1.26
+    border-radius:20px;
+    aspect-ratio:1.15
   }
   .project-header {
     padding-block:4px
@@ -504,9 +515,30 @@ a.text-link:hover {
   transition-delay:.18s,.12s,0s;
 }
 @media (max-width:809.98px) {
-  .profile.is-enhanced {
-    --profile-compact-width:var(--card-width);
+  .profile-expanded {
+    width:var(--profile-viewport-width,100vw);
+    padding:12px var(--gutter) 16px;
   }
+  .profile-expanded .profile-card,.profile-expanded .contact-links {
+    background:transparent;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+  .profile-card { padding:0; }
+  .portrait {
+    width:min(48vw,230px);
+    border-radius:24px;
+    margin-left:-4px;
+  }
+  .profile-info { padding:10px 0 0; }
+  .profile-expanded .contact-links {
+    margin-top:clamp(60px,25vw,110px);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:0;
+    padding:0;
+  }
+  .profile-expanded .contact-links a { min-height:0; line-height:1.25; }
   .profile-slot.is-enhanced {
     height:var(--profile-expanded-height);
   }
@@ -567,7 +599,7 @@ a.text-link:hover {
 }
 
 @supports ((backdrop-filter:blur(16px)) or (-webkit-backdrop-filter:blur(16px))) {
-  .language-switch,.profile-card,.profile .contact-links,.project-header {
+  .project-badge,.language-switch,.profile-card,.profile .contact-links,.project-header {
     background:rgb(255 255 255 / 66%);
     -webkit-backdrop-filter:blur(16px);
     backdrop-filter:blur(16px)
