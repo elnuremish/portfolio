@@ -11,22 +11,14 @@ const labels = document.documentElement?.lang === 'en' ? {
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Only the home page has a profile. Scroll direction uses a small dead zone so
-// trackpad noise and the mobile overscroll bounce do not toggle the card.
 function setupProfile() {
   const profile = document.querySelector('.profile');
   if (!profile) return;
-  const mobile = matchMedia('(max-width:809.98px)');
   const slot = profile.parentElement;
   const expanded = profile.querySelector('.profile-expanded');
   const compact = profile.querySelector('.profile-compact');
   let collapsed = false;
-  let previousY = Math.max(0, window.scrollY);
-  let travel = 0;
-  let direction = 0;
-  let scrollFrame = 0;
   let resizeFrame = 0;
-  let maxScroll = 0;
 
   const setCollapsed = value => {
     if (value === collapsed) return;
@@ -52,54 +44,23 @@ function setupProfile() {
     profile.style.setProperty('--profile-expanded-width', `${expanded.offsetWidth}px`);
     profile.style.setProperty('--profile-expanded-height', `${expanded.offsetHeight}px`);
     slot.style.setProperty('--profile-expanded-height', `${expanded.offsetHeight}px`);
-    maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    previousY = Math.min(maxScroll, Math.max(0, window.scrollY));
-    travel = 0;
-    if (mobile.matches && previousY > 0) setCollapsed(true);
   };
 
-  const update = () => {
-    scrollFrame = 0;
-    const y = Math.min(maxScroll, Math.max(0, window.scrollY));
-    const delta = y - previousY;
-    previousY = y;
-    // On phones, upward scrolling keeps the full profile out of the artwork.
-    if (mobile.matches) {
-      if (y === 0) setCollapsed(false);
-      else if (collapsed || y > 80) setCollapsed(true);
-      travel = 0;
-      return;
-    }
-    if (y <= 24) {
-      setCollapsed(false);
-      travel = 0;
-      return;
-    }
-    if (!delta) return;
-    const nextDirection = Math.sign(delta);
-    travel = nextDirection === direction ? travel + Math.abs(delta) : Math.abs(delta);
-    direction = nextDirection;
-    if (travel >= 28) {
-      if (direction < 0 || y > 80) setCollapsed(direction > 0);
-      travel = 0;
-    }
-  };
+  const syncProfile = () => setCollapsed(window.scrollY > 0);
 
   compact.hidden = false;
   profile.classList.add('is-enhanced');
   slot.classList.add('is-enhanced');
   measure();
-  setCollapsed(mobile.matches ? previousY > 0 : previousY > 80);
+  syncProfile();
   requestAnimationFrame(() => profile.classList.add('is-animated'));
-  window.addEventListener('scroll', () => {
-    if (!scrollFrame) scrollFrame = requestAnimationFrame(update);
-  }, {passive:true});
+  window.addEventListener('scroll', syncProfile, {passive:true});
   window.addEventListener('resize', () => {
     if (!resizeFrame) resizeFrame = requestAnimationFrame(measure);
   }, {passive:true});
   window.addEventListener('pageshow', () => {
     measure();
-    setCollapsed(mobile.matches ? previousY > 0 : previousY > 80);
+    syncProfile();
   });
   document.fonts.ready.then(measure);
 }

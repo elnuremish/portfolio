@@ -1,4 +1,4 @@
-// The mobile profile must stay folded during upward browsing until scrollY = 0.
+// The profile must stay folded during upward browsing until scrollY = 0.
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
@@ -32,16 +32,14 @@ function fixture(mobile, initialY = 0) {
     restore(y){window.scrollY=y;handlers.pageshow();flush();},
   };
 }
-const phone=fixture(true);
-assert.equal(phone.collapsed(),false);
-phone.scroll(400);assert.equal(phone.collapsed(),true);
-phone.scroll(300);assert.equal(phone.collapsed(),true);
-phone.scroll(20);assert.equal(phone.collapsed(),true);
-phone.scroll(1);assert.equal(phone.collapsed(),true);
-phone.scroll(0);assert.equal(phone.collapsed(),false);
-phone.restore(40);assert.equal(phone.collapsed(),true);
-assert.equal(fixture(true,50).collapsed(),true);
-const desktop=fixture(false);
-desktop.scroll(400);assert.equal(desktop.collapsed(),true);
-desktop.scroll(350);assert.equal(desktop.collapsed(),false);
-console.log('Profile tests passed: mobile opens only at the top; desktop direction behavior preserved.');
+for (const mobile of [true, false]) {
+  const page = fixture(mobile);
+  for (const y of [0, 1, 400, 350, 20, 1, 0, -2]) {
+    page.scroll(y);
+    assert.equal(page.collapsed(), y > 0);
+  }
+  page.restore(40);
+  assert.equal(page.collapsed(), true);
+  assert.equal(fixture(mobile, 50).collapsed(), true);
+}
+console.log('Profile tests passed.');

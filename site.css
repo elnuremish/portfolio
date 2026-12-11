@@ -93,7 +93,7 @@ a.text-link:hover {
   border-radius:clamp(16px,1.5vw,30px);
   isolation:isolate;
   overflow:hidden;
-  background:#f3f3f3
+  background:var(--paper)
 }
 .project-cover img {
   width:100%;
@@ -122,12 +122,6 @@ a.text-link:hover {
   font-size:12px;
   line-height:16px;
   background:#ffffffc7
-}
-.project-about {
-  background:#f4f4f4;
-  color:#282828;
-  font-weight:400;
-  text-align:center
 }
 .project-card figcaption {
   text-align:center;
@@ -199,6 +193,10 @@ a.text-link:hover {
   object-fit:cover
 }
 .project-about {
+  background:var(--paper);
+  color:#282828;
+  font-weight:400;
+  text-align:center;
   padding:28px var(--gutter);
   font-size:18px;
   line-height:1.3
@@ -332,6 +330,14 @@ a.text-link:hover {
     filter:grayscale(1)
   }
   .has-scroll-color .project-cover.is-visible img {
+    filter:grayscale(0)
+  }
+}
+@media (min-width:810px) and (hover:hover) and (pointer:fine) {
+  .project-cover img {
+    filter:grayscale(1)
+  }
+  .project-cover:is(:hover,:focus-visible) img {
     filter:grayscale(0)
   }
 }
