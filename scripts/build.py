@@ -155,7 +155,7 @@ def contacts(profile=False):
  items = ''.join(links[key] + t(key) + '</a>' for key in order)
  return f'<nav class="contact-links" aria-label="{t("contacts")}">{items}</nav>'
 def head(title,description,slug):
- share_description = e(BASE_CONTENT['home']['description'])
+ share_description = e(CONTENT['home']['description'])
  canonical = ''
  if CLEAN_URLS:
   path = '' if slug == 'index' and LANG == 'ru' else page_url(slug)
